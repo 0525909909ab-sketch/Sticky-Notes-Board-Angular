@@ -1,0 +1,21 @@
+<div class="app-header">
+  <h1 class="app-title">GuyNotes</h1>
+</div>
+
+<div class="board-container" #board>
+  <app-note-item
+    *ngFor="let note of (notes$ | async)"
+    [note]="note"
+    [boundary]="board">
+  </app-note-item>
+</div>
+
+<button class="fab-add-btn" (click)="openCreateForm()" title="Add Note">
+  +
+</button>
+
+<app-create-note-form
+  *ngIf="isFormOpen"
+  (save)="onCreateNote($event)"
+  (cancel)="closeCreateForm()">
+</app-create-note-form>

@@ -1,0 +1,50 @@
+<div class="modal-backdrop" (click)="onCancelClick()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h2 class="modal-title">New Note</h2>
+
+    <label class="field-label" for="note-title-input">Title</label>
+    <input
+      id="note-title-input"
+      class="text-input"
+      [(ngModel)]="title"
+      placeholder="title">
+
+    <label class="field-label" for="note-content-input">Content</label>
+    <textarea
+      id="note-content-input"
+      class="content-input"
+      [(ngModel)]="content"
+      placeholder="write here..."></textarea>
+
+    <label class="field-label">Color</label>
+    <div class="color-row">
+      <button
+        *ngFor="let colorOption of colorOptions"
+        type="button"
+        class="color-swatch"
+        [style.background-color]="colorOption"
+        [class.selected]="colorOption === color"
+        (click)="selectColor(colorOption)">
+      </button>
+
+      <button
+        type="button"
+        class="custom-color-btn"
+        (click)="customColorInput.click()"
+        title="Pick Color">
+        🎨
+      </button>
+      <input
+        #customColorInput
+        type="color"
+        class="hidden-color-input"
+        [value]="color"
+        (change)="onCustomColorChange($event)">
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="save-btn" (click)="onSaveClick()">💾 Save</button>
+      <button type="button" class="close-btn" (click)="onCancelClick()">✖ Close</button>
+    </div>
+  </div>
+</div>

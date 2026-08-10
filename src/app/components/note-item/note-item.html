@@ -1,0 +1,40 @@
+<div
+  class="note"
+  cdkDrag
+  [cdkDragFreeDragPosition]="{ x: note.x, y: note.y }"
+  [cdkDragBoundary]="boundary"
+  (cdkDragEnded)="onDragEnded($event)"
+  [style.background-color]="note.color">
+
+  <div class="note-header">
+    <button class="icon-btn" (click)="colorInput.click()" title="Pick Color">🎨</button>
+    <input
+      #colorInput
+      type="color"
+      class="hidden-color-input"
+      [value]="note.color"
+      (change)="onColorChange($event)">
+    <button class="icon-btn delete-btn" (click)="deleteNote()" title="Delete Note">🗑️</button>
+  </div>
+
+  <ng-container *ngIf="!isEditing; else editMode">
+    <h3 class="note-title" (dblclick)="startEdit()">{{ note.title }}</h3>
+    <p class="note-content" (dblclick)="startEdit()">{{ note.content }}</p>
+    <button class="edit-btn" (click)="startEdit()">✏️ Edit</button>
+  </ng-container>
+
+  <ng-template #editMode>
+    <input
+      class="edit-title-input"
+      [(ngModel)]="editTitle"
+      placeholder="title">
+    <textarea
+      class="edit-content-input"
+      [(ngModel)]="editContent"
+      placeholder="content"></textarea>
+    <div class="edit-actions">
+      <button class="save-btn" (click)="saveEdit()">✅ Save</button>
+      <button class="cancel-btn" (click)="cancelEdit()">❌ Cancel</button>
+    </div>
+  </ng-template>
+</div>
